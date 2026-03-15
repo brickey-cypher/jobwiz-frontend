@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobWiz - Smart Job Application Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JobWiz</h1>
+            <p class="tagline">Tailor your resume. Land the job.</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Step 1: Upload Your Resume</h2>
+                <div class="drop-zone" id="dropZone">
+                    <p>Drag & drop your resume here</p>
+                    <p class="small">or</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.docx" hidden>
+                    <button class="btn-secondary" onclick="document.getElementById('resumeFile').click()">
+                        Select File
+                    </button>
+                    <p class="file-name" id="fileName"></p>
+                </div>
+            </section>
+
+            <section class="job-section">
+                <h2>Step 2: Paste Job Description</h2>
+                <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+            </section>
+
+            <div class="actions">
+                <button class="btn-primary" onclick="analyzeMatch()">
+                    Analyze Match
+                </button>
+                <button class="btn-success" onclick="generateCoverLetter()">
+                    Generate Cover Letter
+                </button>
+            </div>
+
+            <section class="results-section" id="resultsSection" hidden>
+                <h2>Results</h2>
+                <div id="resultsContent"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with 💙 for job seekers everywhere</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
